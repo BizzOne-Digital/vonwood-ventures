@@ -116,8 +116,8 @@ Through our Document Concierge and Residential Services divisions, we help indiv
 We make it easy to understand your options, request the right service, and know what to expect next.`,
       buttonLabel: "More About Us",
       href: "/about",
-      image: IMG.homeAbout,
-      imageAlt: "Organized, sunlit workspace ready for client appointments",
+      image: IMG.founder,
+      imageAlt: "Sharvon Woodard, founder of VonWood Ventures LLC",
     },
     howItWorks: { heading: "How It Works", subtitle: "Requesting a service is simple and straightforward.", steps },
     whyChoose: {

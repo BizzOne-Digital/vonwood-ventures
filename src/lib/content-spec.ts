@@ -136,7 +136,7 @@ export const PAGE_SPECS: Record<PageSlug, Field[]> = {
         ta("body", "Text", 1500, 8, "Leave a blank line between paragraphs."),
         t("buttonLabel", "Button text", 30),
         link("href", "Button link"),
-        img("image", "Image", "Recommended 1400 × 1100px. Use the founder headshot or an approved office photo."),
+        img("image", "Image", "Portrait photo, recommended 1200 × 1500px. Use the founder headshot or an approved office photo."),
         alt(),
       ],
     },

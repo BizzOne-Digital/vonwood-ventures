@@ -56,6 +56,18 @@ async function main() {
     }
   }
 
+  // Homepage "Get to Know Us": switch from the office photo to the founder headshot if still untouched.
+  const home = await PageContent.findOne({ slug: "home" }).lean();
+  const homeAbout = (home?.sections as { about?: { image?: string } } | undefined)?.about;
+  if (home && homeAbout && (homeAbout.image === "/images/site/08-homepage-about.webp" || homeAbout.image === LEGACY_IMG.homeAbout || !homeAbout.image)) {
+    await PageContent.updateOne(
+      { _id: home._id },
+      { $set: { "sections.about.image": IMG.founder, "sections.about.imageAlt": DEFAULT_PAGES.home.about.imageAlt } }
+    );
+    total++;
+    console.log("Updated homepage about image to the founder headshot.");
+  }
+
   const settings = await SiteSettings.findOne({ key: "site" }).lean();
   if (settings && map.has(settings.ogImage)) {
     await SiteSettings.updateOne({ key: "site" }, { $set: { ogImage: map.get(settings.ogImage) } });

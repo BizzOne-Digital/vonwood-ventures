@@ -40,12 +40,12 @@ export default async function HomePage() {
       {/* About preview */}
       <section className="section-pad relative overflow-hidden bg-warm" aria-labelledby="about-heading">
         <div aria-hidden="true" className="absolute top-1/2 -right-40 h-96 w-96 -translate-y-1/2 rounded-full bg-petal-light blur-3xl" />
-        <div className="container-site relative grid items-center gap-12 lg:grid-cols-2 lg:gap-16">
-          <Reveal dir="left" className="relative">
+        <div className="container-site relative grid items-center gap-12 lg:grid-cols-[0.85fr_1.15fr] lg:gap-20">
+          <Reveal dir="left" className="relative mx-auto w-full max-w-[440px]">
             <div aria-hidden="true" className="absolute -inset-3 translate-x-4 translate-y-4 rounded-[22px] border border-gold/60" />
             <div aria-hidden="true" className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-petal/50" />
-            <div className="relative aspect-[14/11] overflow-hidden rounded-[20px] shadow-[var(--shadow-lift)]">
-              <SiteImage src={about.image} alt={about.imageAlt} fill sizes="(max-width: 1024px) 100vw, 50vw" className="object-cover" />
+            <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-hunter shadow-[var(--shadow-lift)]">
+              <SiteImage src={about.image} alt={about.imageAlt} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-top" />
             </div>
           </Reveal>
           <Reveal dir="right">
