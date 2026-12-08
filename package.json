@@ -1,26 +1,53 @@
 {
-  "name": "vonwood",
+  "name": "vonwood-ventures",
   "version": "0.1.0",
   "private": true,
   "scripts": {
     "dev": "next dev",
     "build": "next build",
     "start": "next start",
-    "lint": "eslint"
+    "lint": "eslint",
+    "typecheck": "tsc --noEmit",
+    "seed": "tsx --env-file-if-exists=.env.local scripts/seed.ts",
+    "create-admin": "tsx --env-file-if-exists=.env.local scripts/create-admin.ts",
+    "test": "playwright test",
+    "test:unit": "tsx --test tests/unit/*.test.ts",
+    "apply-images": "tsx --env-file-if-exists=.env.local scripts/apply-image-pack.ts"
   },
   "dependencies": {
+    "@hookform/resolvers": "^7.0.12",
+    "bcryptjs": "^3.0.3",
+    "lucide-react": "^1.89.0",
+    "mongoose": "^9.13.2",
+    "motion": "^15.0.2",
     "next": "16.5.1",
+    "nodemailer": "^10.6.4",
     "react": "19.3.1",
-    "react-dom": "19.3.1"
+    "react-dom": "19.3.1",
+    "react-hook-form": "^7.93.0",
+    "server-only": "^0.0.1",
+    "sonner": "^2.0.8",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
+    "@playwright/test": "^1.65.2",
     "@tailwindcss/turbopack": "4.3.3",
+    "@types/bcryptjs": "^2.4.6",
     "@types/node": "^20",
+    "@types/nodemailer": "^8.0.2",
     "@types/react": "^19",
     "@types/react-dom": "^19",
+    "@types/smtp-server": "^3.5.13",
+    "dotenv": "^18.0.10",
     "eslint": "^10",
     "eslint-config-next": "16.5.1",
+    "mongodb-memory-server": "^12.0.0",
+    "smtp-server": "^3.21.9",
     "tailwindcss": "4.3.3",
+    "tsx": "^4.23.15",
     "typescript": "^5"
+  },
+  "engines": {
+    "node": ">=20.9"
   }
 }
