@@ -54,10 +54,19 @@ Through our Document Concierge and Residential Services divisions, we help indiv
 
 Our goal is to make professional services easier to understand, more approachable, and convenient to request.`;
 
-/** Founder bio as provided by Sharvon Woodard. */
-const founderBio = `Hi, I'm Sharvon Woodard, founder of VonWood Ventures, LLC. I've been a Maryland REALTOR® since 1998, and one of the things I've always enjoyed about real estate is helping people feel more comfortable with a process that can feel overwhelming. I started VonWood Ventures to bring that same personal attention to document concierge and residential services.
+/** First-draft version of the client's bio (kept for safe migration of existing databases). */
+export const DRAFT1_FOUNDER_BIO = `Hi, I'm Sharvon Woodard, founder of VonWood Ventures, LLC. I've been a Maryland REALTOR® since 1998, and one of the things I've always enjoyed about real estate is helping people feel more comfortable with a process that can feel overwhelming. I started VonWood Ventures to bring that same personal attention to document concierge and residential services.
 
 Through VonWood Ventures Document Concierge Services, I help individuals, families, and businesses with notary services, loan signings, remote online notarization, and apostille assistance. Through VonWood Residential Services, I support rental property owners with tenant placement, lease administration, rent collection, and day-to-day coordination.
+
+My goal is to make it easier for you to know what comes next and who to call when you have a question. I'm based in Baltimore County, Maryland and proudly serve clients throughout the state. I look forward to working with you.`;
+
+/** Founder bio as provided by Sharvon Woodard (round 2: one paragraph per division, consistent business name). */
+const founderBio = `Hi, I'm Sharvon Woodard, founder of VonWood Ventures LLC. I've been a Maryland REALTOR® since 1998, and one of the things I've always enjoyed about real estate is helping people feel more comfortable with a process that can feel overwhelming. I started VonWood Ventures LLC to bring that same personal attention to document concierge and residential services.
+
+Through our Document Concierge Services division, I help individuals, families, and businesses with notary services, loan signings, remote online notarization, and apostille assistance.
+
+Through our Residential Services division, I support rental property owners with tenant placement, lease administration, rent collection, and day-to-day coordination.
 
 My goal is to make it easier for you to know what comes next and who to call when you have a question. I'm based in Baltimore County, Maryland and proudly serve clients throughout the state. I look forward to working with you.`;
 
@@ -65,8 +74,8 @@ export const DEFAULT_PAGES: PageContentMap = {
   home: {
     hero: {
       eyebrow: "Maryland-Based Professional Services",
-      headingLead: "Professional Document Concierge and",
-      headingHighlight: "Residential Services",
+      headingLead: "Maryland Notary, Document &",
+      headingHighlight: "Rental Property Services",
       description: "Dependable support for your important documents and your rental property needs, all in one place.",
       primaryLabel: "Request an Appointment",
       primaryHref: appointment,
@@ -92,7 +101,7 @@ export const DEFAULT_PAGES: PageContentMap = {
           icon: "file-text",
           image: IMG.docCard,
           imageAlt: "Signing a document beside a notary stamp and seal",
-          buttonLabel: "Learn More",
+          buttonLabel: "View Document Services",
           href: "/document-concierge",
         },
         {
@@ -101,7 +110,7 @@ export const DEFAULT_PAGES: PageContentMap = {
           icon: "house",
           image: IMG.resCard,
           imageAlt: "Well-maintained brick home with a landscaped front entrance",
-          buttonLabel: "Learn More",
+          buttonLabel: "View Rental Property Services",
           href: "/residential-services",
         },
       ],
@@ -212,6 +221,22 @@ Whether you are an individual, a family, a small business, a title company, or a
       notice:
         "All services are subject to eligibility and applicable requirements. VonWood Ventures LLC does not provide legal advice or prepare legal documents unless separately authorized.",
     },
+    loanSigning: {
+      eyebrow: "For Title Companies & Lenders",
+      heading: "Loan Signing Inquiries",
+      body: `Title companies, lenders, and signing services can send loan signing requests directly to VonWood Ventures LLC. Share the signing date and preferred time, the property or signing location, and the number of signers, and we will confirm availability and next steps promptly.
+
+Signing packages and borrower details should be sent through your secure channel after availability is confirmed, not through this website.`,
+      buttonLabel: "Request a Loan Signing",
+      href: "/contact?service=loan-signing#appointment",
+    },
+    apostille: {
+      eyebrow: "In Plain Language",
+      heading: "What Is Apostille Assistance?",
+      body: `An apostille is an official certificate that allows a document issued in the United States, such as a birth certificate, diploma, or business record, to be recognized in another country that participates in the Hague Apostille Convention.
+
+Depending on the document, the apostille is issued by the Maryland Secretary of State or another government office. We help you understand what your document may need, organize the paperwork, and coordinate the steps so you know what to expect. We do not issue apostilles or provide legal advice.`,
+    },
     cta: {
       heading: "Need Help With Your Documents?",
       description: "Request an appointment and we will follow up to confirm the details and the next steps.",
@@ -230,26 +255,36 @@ Whether you are an individual, a family, a small business, a title company, or a
       description: "Reliable rental property support for owners who want a hands-on, dependable partner.",
       image: IMG.resHero,
       imageAlt: "Brick residential homes with welcoming front porches",
-      buttonLabel: "Request an Appointment",
+      buttonLabel: "Request a Property Consultation",
     },
     services: {
       eyebrow: "What We Offer",
       heading: "Rental Property Support Includes",
       description: "A complete support solution for rental property owners in Maryland.",
     },
+    highlights: {
+      eyebrow: "Most Requested",
+      heading: "Key Support for Rental Property Owners",
+      description: "The services owners ask about most, handled with organization and clear communication.",
+      items: [
+        { title: "Tenant Placement", description: "Support coordinating the tenant placement and screening process so your property is ready for the right resident.", icon: "users", serviceSlug: "tenant-placement" },
+        { title: "Rent Collection", description: "Assistance coordinating rent collection and related rental administration so payments stay organized.", icon: "coins", serviceSlug: "rent-collection" },
+        { title: "Vendor Coordination", description: "Communication and coordination with vendors for repairs and property needs, so you are not chasing details.", icon: "wrench", serviceSlug: "vendor-coordination" },
+      ],
+    },
     support: {
       eyebrow: "For Property Owners",
       heading: "Your Property. Our Professional Support.",
       description:
         "We help rental property owners stay organized and manage everyday responsibilities through dependable, professional residential support.\n\nKeep your property moving smoothly with reliable, organized, and professional help.",
-      buttonLabel: "Request an Appointment",
+      buttonLabel: "Request a Property Consultation",
       image: IMG.resSupport,
       imageAlt: "Well-maintained brick rental home with a landscaped walkway",
     },
     cta: {
       heading: "Let's Discuss Your Rental Property Needs",
-      description: "Request an appointment and we will follow up to understand your property and goals.",
-      buttonLabel: "Request an Appointment",
+      description: "Request a property consultation and we will follow up to understand your property and goals.",
+      buttonLabel: "Request a Property Consultation",
       href: appointment,
     },
     seo: {
@@ -297,7 +332,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
     appointmentAvailability: "Available by Request",
   },
   socialLinks: {
-    facebook: "https://www.facebook.com/share/1FVERvG21F/?mibextid=wwXIfr",
+    facebook: "https://www.facebook.com/people/VonWood-Ventures-LLC/61594298288595/",
     instagram: "https://www.instagram.com/vonwoodventures/",
   },
   globalCTA: { label: "Request an Appointment", href: appointment },
@@ -307,6 +342,9 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
     copyright: "VonWood Ventures LLC. All rights reserved.",
   },
 };
+
+/** Values from the first draft, used by `npm run apply-revisions` to update untouched content only. */
+export const DRAFT1_FACEBOOK = "https://www.facebook.com/share/1FVERvG21F/?mibextid=wwXIfr";
 
 export const DEFAULT_SERVICES: {
   title: string;

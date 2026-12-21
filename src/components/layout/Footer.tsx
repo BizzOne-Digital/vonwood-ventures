@@ -34,7 +34,8 @@ export async function Footer() {
           </ul>
         </nav>
 
-        <div>
+        {/* Repeats Quick Links, so it is hidden on phones to keep the mobile footer short. */}
+        <div className="hidden md:block">
           <h2 className="font-sans text-sm font-semibold tracking-[0.14em] text-hunter uppercase">Our Services</h2>
           <ul className="mt-4 space-y-1">
             <li>

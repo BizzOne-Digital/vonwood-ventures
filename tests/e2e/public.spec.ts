@@ -1,7 +1,7 @@
 import { expect, test } from "@playwright/test";
 
 const PAGES = [
-  { path: "/", h1: /Professional Document Concierge/ },
+  { path: "/", h1: /Maryland Notary, Document & Rental Property Services/ },
   { path: "/about", h1: /About Us/ },
   { path: "/document-concierge", h1: /Document Concierge Services/ },
   { path: "/residential-services", h1: /Residential Services/ },
@@ -54,7 +54,7 @@ test.describe("public pages", () => {
   test("social links open the business profiles in a new tab", async ({ page }) => {
     await page.goto("/contact");
     const fb = page.locator('main a[aria-label^="Facebook"]');
-    await expect(fb).toHaveAttribute("href", /facebook\.com/);
+    await expect(fb).toHaveAttribute("href", "https://www.facebook.com/people/VonWood-Ventures-LLC/61594298288595/");
     await expect(fb).toHaveAttribute("target", "_blank");
     await expect(page.locator('main a[aria-label^="Instagram"]')).toHaveAttribute("href", /instagram\.com\/vonwoodventures/);
   });
@@ -65,6 +65,31 @@ test.describe("public pages", () => {
     await page.getByRole("link", { name: "Request this service: Loan Signing Support" }).click();
     await expect(page).toHaveURL(/service=loan-signing/);
     await expect(page.locator("#service")).toHaveValue("loan-signing");
+  });
+
+  test("round 2 revisions are in place", async ({ page }) => {
+    await page.goto("/");
+    await expect(page.getByRole("link", { name: /^View Document Services/ })).toHaveAttribute("href", "/document-concierge");
+    await expect(page.getByRole("link", { name: /^View Rental Property Services/ })).toHaveAttribute("href", "/residential-services");
+
+    await page.goto("/document-concierge");
+    await expect(page.getByRole("heading", { name: "What Is Apostille Assistance?" })).toBeVisible();
+    await page.getByRole("link", { name: "Request a Loan Signing" }).click();
+    await expect(page.locator("#service")).toHaveValue("loan-signing");
+
+    await page.goto("/residential-services");
+    await expect(page.locator("main a").filter({ hasText: "Request a Property Consultation" }).first()).toBeVisible();
+    for (const t of ["Tenant Placement", "Rent Collection", "Vendor Coordination"]) {
+      await expect(page.locator("section[aria-labelledby=highlights-heading] h3", { hasText: t })).toBeVisible();
+    }
+    await page.getByRole("link", { name: "Request a property consultation: Rent Collection" }).click();
+    await expect(page.locator("#service")).toHaveValue("rent-collection");
+  });
+
+  test("mobile footer does not repeat the service links", async ({ page }) => {
+    await page.setViewportSize({ width: 390, height: 844 });
+    await page.goto("/");
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: "Document Concierge Services" })).toBeHidden();
   });
 
   test("invalid service in the URL is ignored", async ({ page }) => {

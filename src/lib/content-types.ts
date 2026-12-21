@@ -51,6 +51,8 @@ export type DocumentConciergeContent = {
   hero: InnerHero & { buttonLabel: string };
   services: { eyebrow: string; heading: string; description: string };
   info: { heading: string; body: string; notice: string };
+  loanSigning: { eyebrow: string; heading: string; body: string; buttonLabel: string; href: string };
+  apostille: { eyebrow: string; heading: string; body: string };
   cta: Cta;
   seo: Seo;
 };
@@ -58,6 +60,7 @@ export type DocumentConciergeContent = {
 export type ResidentialContent = {
   hero: InnerHero & { buttonLabel: string };
   services: { eyebrow: string; heading: string; description: string };
+  highlights: { eyebrow: string; heading: string; description: string; items: (IconItem & { serviceSlug: string })[] };
   support: { eyebrow: string; heading: string; description: string; buttonLabel: string; image: string; imageAlt: string };
   cta: Cta;
   seo: Seo;

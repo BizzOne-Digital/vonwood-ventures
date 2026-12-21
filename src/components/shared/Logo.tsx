@@ -13,16 +13,10 @@ export function Logo({ name, logo, className, tone = "green" }: { name: string; 
       ) : (
         <>
           <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0 md:h-12 md:w-12" aria-hidden="true">
-            <path d="M24 4 L38 13" stroke="#C5A047" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <path d="M24 4 L10 13" stroke="#C5A047" strokeWidth="2" fill="none" strokeLinecap="round" />
-            <path
-              d="M5 16 L13 40 L19 24 L24 38 L29 24 L35 40 L43 16"
-              stroke={tone === "green" ? "#234735" : "#fff"}
-              strokeWidth="3.2"
-              fill="none"
-              strokeLinejoin="round"
-              strokeLinecap="round"
-            />
+            {/* Interim mark (green V, petal pink W, gold sweep) until the approved logo file is uploaded. */}
+            <path d="M4 9 L13 33 L22 9" stroke={tone === "green" ? "#234735" : "#fff"} strokeWidth="3.4" fill="none" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M19 9 L24.5 31 L30 17 L35.5 31 L44 9" stroke="#E8B8C4" strokeWidth="3.4" fill="none" strokeLinejoin="round" strokeLinecap="round" />
+            <path d="M5 41 Q24 33 44 39" stroke="#C5A047" strokeWidth="2.4" fill="none" strokeLinecap="round" />
           </svg>
           <span className="flex flex-col leading-none">
             <span className={cn("font-logo text-[1.55rem] font-semibold md:text-[1.75rem]", tone === "green" ? "text-hunter" : "text-white")}>

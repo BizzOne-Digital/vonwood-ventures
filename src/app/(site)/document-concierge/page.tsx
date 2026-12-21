@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { CalendarDays, Info } from "lucide-react";
+import { CalendarDays, FileSignature, Globe, Info } from "lucide-react";
 import { Reveal } from "@/components/animations/Reveal";
 import { CTASection } from "@/components/shared/CTASection";
 import { HowItWorks } from "@/components/shared/HowItWorks";
@@ -14,7 +14,7 @@ export const generateMetadata = () => pageMetadata("document-concierge");
 
 export default async function DocumentConciergePage() {
   const [page, home, services] = await Promise.all([getPage("document-concierge"), getPage("home"), getActiveServices("document-concierge")]);
-  const { hero, info, cta } = page;
+  const { hero, info, cta, loanSigning, apostille } = page;
 
   return (
     <>
@@ -22,7 +22,7 @@ export default async function DocumentConciergePage() {
 
       <section className="section-pad" aria-labelledby="doc-services-heading">
         <div className="container-site">
-          <SectionHeading eyebrow={page.services.eyebrow} heading={page.services.heading} description={page.services.description} />
+          <SectionHeading id="doc-services-heading" eyebrow={page.services.eyebrow} heading={page.services.heading} description={page.services.description} />
           <ServiceGrid services={services} />
         </div>
       </section>
@@ -53,6 +53,40 @@ export default async function DocumentConciergePage() {
                 </p>
                 <p className="mt-3 text-[0.95rem] text-muted">{info.notice}</p>
               </aside>
+            </div>
+          </Reveal>
+        </div>
+      </section>
+
+      <section className="section-pad" aria-label="Loan signings and apostille assistance">
+        <div className="container-site grid gap-8 lg:grid-cols-2">
+          <Reveal className="card flex flex-col p-8 md:p-10" id="loan-signing">
+            <span className="icon-ring h-14 w-14 shrink-0 self-start"><FileSignature className="h-6 w-6" aria-hidden="true" /></span>
+            <p className="eyebrow mt-6">{loanSigning.eyebrow}</p>
+            <h2 className="h-card mt-2 text-[1.7rem]">{loanSigning.heading}</h2>
+            <span className="mt-4 block h-px w-14 bg-gold" aria-hidden="true" />
+            <div className="mt-5 space-y-4 text-ink/80">
+              {paragraphs(loanSigning.body).map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+            <div className="mt-auto pt-8">
+              <Link href={loanSigning.href} className="btn btn-primary">
+                <CalendarDays className="h-[18px] w-[18px]" aria-hidden="true" />
+                {loanSigning.buttonLabel}
+              </Link>
+            </div>
+          </Reveal>
+          <Reveal className="card flex flex-col p-8 md:p-10" id="apostille">
+            <span className="icon-ring h-14 w-14 shrink-0 self-start"><Globe className="h-6 w-6" aria-hidden="true" /></span>
+            <p className="eyebrow mt-6">{apostille.eyebrow}</p>
+            <h2 className="h-card mt-2 text-[1.7rem]">{apostille.heading}</h2>
+            <span className="mt-4 block h-px w-14 bg-gold" aria-hidden="true" />
+            <div className="mt-5 space-y-4 text-ink/80">
+              {paragraphs(apostille.body).map((p, i) => <p key={i}>{p}</p>)}
+            </div>
+            <div className="mt-auto pt-8">
+              <Link href="/contact?service=apostille-assistance#appointment" className="btn btn-outline">
+                Ask About Apostille Assistance
+              </Link>
             </div>
           </Reveal>
         </div>

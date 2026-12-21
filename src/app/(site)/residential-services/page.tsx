@@ -6,6 +6,7 @@ import { HowItWorks } from "@/components/shared/HowItWorks";
 import { InnerPageHero } from "@/components/shared/InnerPageHero";
 import { SectionHeading } from "@/components/shared/SectionHeading";
 import { SiteImage } from "@/components/shared/SiteImage";
+import { Icon } from "@/lib/icons";
 import { ServiceGrid } from "@/components/services/ServiceGrid";
 import { getActiveServices, getPage } from "@/lib/content";
 import { pageMetadata } from "@/lib/metadata";
@@ -15,15 +16,41 @@ export const generateMetadata = () => pageMetadata("residential-services");
 
 export default async function ResidentialServicesPage() {
   const [page, home, services] = await Promise.all([getPage("residential-services"), getPage("home"), getActiveServices("residential-services")]);
-  const { hero, support, cta } = page;
+  const { hero, support, cta, highlights } = page;
 
   return (
     <>
       <InnerPageHero {...hero} />
 
+      {highlights.items.length > 0 && (
+        <section className="section-pad bg-warm" aria-labelledby="highlights-heading">
+          <div className="container-site">
+            <SectionHeading id="highlights-heading" eyebrow={highlights.eyebrow} heading={highlights.heading} description={highlights.description} />
+            <div className="mt-12 grid gap-6 md:grid-cols-3">
+              {highlights.items.map((item, i) => (
+                <Reveal key={item.title} delay={i * 0.08} className="card card-hover flex flex-col border-t-4 border-t-gold p-8">
+                  <span className="icon-ring h-14 w-14 shrink-0 self-start"><Icon name={item.icon} className="h-6 w-6" /></span>
+                  <h3 className="h-card mt-6">{item.title}</h3>
+                  <p className="mt-3 text-ink/75">{item.description}</p>
+                  <div className="mt-auto pt-6">
+                    <Link
+                      href={item.serviceSlug ? `/contact?service=${encodeURIComponent(item.serviceSlug)}#appointment` : "/contact#appointment"}
+                      className="font-semibold text-hunter underline decoration-gold underline-offset-4 hover:text-gold-deep"
+                      aria-label={`Request a property consultation: ${item.title}`}
+                    >
+                      Request a Property Consultation
+                    </Link>
+                  </div>
+                </Reveal>
+              ))}
+            </div>
+          </div>
+        </section>
+      )}
+
       <section className="section-pad" aria-labelledby="res-services-heading">
         <div className="container-site">
-          <SectionHeading eyebrow={page.services.eyebrow} heading={page.services.heading} description={page.services.description} />
+          <SectionHeading id="res-services-heading" eyebrow={page.services.eyebrow} heading={page.services.heading} description={page.services.description} />
           <ServiceGrid services={services} />
         </div>
       </section>

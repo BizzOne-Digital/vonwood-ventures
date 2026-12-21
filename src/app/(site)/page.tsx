@@ -44,8 +44,8 @@ export default async function HomePage() {
           <Reveal dir="left" className="relative mx-auto w-full max-w-[440px]">
             <div aria-hidden="true" className="absolute -inset-3 translate-x-4 translate-y-4 rounded-[22px] border border-gold/60" />
             <div aria-hidden="true" className="absolute -bottom-8 -left-8 h-32 w-32 rounded-full bg-petal/50" />
-            <div className="relative aspect-[4/5] overflow-hidden rounded-[20px] bg-hunter shadow-[var(--shadow-lift)]">
-              <SiteImage src={about.image} alt={about.imageAlt} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-cover object-top" />
+            <div className="relative aspect-[1122/1402] overflow-hidden rounded-[20px] bg-hunter shadow-[var(--shadow-lift)]">
+              <SiteImage src={about.image} alt={about.imageAlt} fill sizes="(max-width: 1024px) 90vw, 440px" className="object-contain object-top" />
             </div>
           </Reveal>
           <Reveal dir="right">
