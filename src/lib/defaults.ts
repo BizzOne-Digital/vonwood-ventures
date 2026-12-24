@@ -324,7 +324,7 @@ Depending on the document, the apostille is issued by the Maryland Secretary of 
 };
 
 export const DEFAULT_SETTINGS: SiteSettingsData = {
-  brand: { businessName: "VonWood Ventures LLC", logo: "", favicon: "", ogImage: IMG.og },
+  brand: { businessName: "VonWood Ventures LLC", logo: "/images/site/logo-vonwood-ventures.webp", favicon: "", ogImage: IMG.og },
   contact: {
     phone: "(410) 357-1195",
     email: "signings@vonwoodventuresllc.com",

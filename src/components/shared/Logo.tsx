@@ -2,14 +2,14 @@ import Link from "next/link";
 import { SiteImage } from "./SiteImage";
 import { cn } from "@/lib/utils";
 
-/** Interim wordmark. Replace by uploading the approved logo in Website Settings. */
+/** Shows the approved logo from Website Settings; the drawn mark is only a fallback if the logo is removed. */
 export function Logo({ name, logo, className, tone = "green" }: { name: string; logo?: string; className?: string; tone?: "green" | "light" }) {
   const [first, ...rest] = name.replace(/\s+LLC$/i, "").split(" ");
   const suffix = /LLC$/i.test(name) ? "Ventures LLC" : rest.join(" ");
   return (
     <Link href="/" className={cn("inline-flex items-center gap-3 rounded-md", className)} aria-label={`${name} home`}>
       {logo ? (
-        <SiteImage src={logo} alt={name} width={180} height={90} className="h-12 w-auto object-contain md:h-14" priority />
+        <SiteImage src={logo} alt={name} width={640} height={271} sizes="200px" className="h-14 w-auto object-contain md:h-[68px]" priority />
       ) : (
         <>
           <svg viewBox="0 0 48 48" className="h-11 w-11 shrink-0 md:h-12 md:w-12" aria-hidden="true">

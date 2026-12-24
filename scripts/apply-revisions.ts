@@ -64,6 +64,12 @@ async function main() {
     total++;
     console.log("Updated Facebook link.");
   }
+  // Approved logo: only fill an empty logo, never replace one uploaded in the admin.
+  if (settings && !settings.logo) {
+    await SiteSettings.updateOne({ key: "site" }, { $set: { logo: DEFAULT_SETTINGS.brand.logo } });
+    total++;
+    console.log("Added the approved logo.");
+  }
   console.log(total ? `Done. ${total} field(s) updated. Redeploy (or restart the server) so cached pages refresh.` : "Nothing to update.");
   await mongoose.disconnect();
 }
