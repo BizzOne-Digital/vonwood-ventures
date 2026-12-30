@@ -54,9 +54,12 @@ test.describe("public pages", () => {
   test("social links open the business profiles in a new tab", async ({ page }) => {
     await page.goto("/contact");
     const fb = page.locator('main a[aria-label^="Facebook"]');
-    await expect(fb).toHaveAttribute("href", "https://www.facebook.com/people/VonWood-Ventures-LLC/61594298288595/");
+    await expect(fb).toHaveAttribute("href", "https://www.facebook.com/vonwoodventures/");
+    await expect(page.getByRole("contentinfo").getByRole("link", { name: /Instagram: @vonwoodventures/ })).toBeVisible();
     await expect(fb).toHaveAttribute("target", "_blank");
     await expect(page.locator('main a[aria-label^="Instagram"]')).toHaveAttribute("href", /instagram\.com\/vonwoodventures/);
+    await page.goto("/");
+    await expect(page.getByText("Licensed Real Estate Professional", { exact: true })).toHaveCount(0);
   });
 
   test("service cards link to a preselected appointment form", async ({ page }) => {

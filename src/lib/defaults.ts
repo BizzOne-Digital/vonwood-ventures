@@ -86,7 +86,6 @@ export const DEFAULT_PAGES: PageContentMap = {
       imageAlt: "Bright, welcoming office with a desk, plants, and fresh flowers",
       trust: [
         { label: "Maryland Commissioned Notary", icon: "badge-check" },
-        { label: "Licensed Real Estate Professional", icon: "house" },
         { label: "Reliable & Professional Support", icon: "handshake" },
       ],
     },
@@ -332,7 +331,7 @@ export const DEFAULT_SETTINGS: SiteSettingsData = {
     appointmentAvailability: "Available by Request",
   },
   socialLinks: {
-    facebook: "https://www.facebook.com/people/VonWood-Ventures-LLC/61594298288595/",
+    facebook: "https://www.facebook.com/vonwoodventures/",
     instagram: "https://www.instagram.com/vonwoodventures/",
   },
   globalCTA: { label: "Request an Appointment", href: appointment },

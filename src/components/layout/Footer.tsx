@@ -17,7 +17,7 @@ export async function Footer() {
           <p className="mt-5 max-w-sm text-[0.95rem] text-muted">{s.footer.description}</p>
           <div className="mt-6">
             <p className="mb-3 text-sm font-semibold text-hunter">Follow Us</p>
-            <SocialLinks facebook={s.socialLinks.facebook} instagram={s.socialLinks.instagram} />
+            <SocialLinks facebook={s.socialLinks.facebook} instagram={s.socialLinks.instagram} labeled />
           </div>
         </div>
 

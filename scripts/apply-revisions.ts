@@ -8,6 +8,7 @@
 import "dotenv/config";
 import mongoose from "mongoose";
 import { DEFAULT_PAGES, DEFAULT_SETTINGS, DRAFT1_FACEBOOK, DRAFT1_FOUNDER_BIO } from "../src/lib/defaults";
+const ROUND2_FACEBOOK = "https://www.facebook.com/people/VonWood-Ventures-LLC/61594298288595/";
 import { PageContent } from "../src/models/PageContent";
 import { SiteSettings } from "../src/models/SiteSettings";
 
@@ -58,8 +59,17 @@ async function main() {
       console.log(`Updated ${n} division card button(s).`);
     }
   }
+  // Round 3: remove the real estate badge under the headline (client is confirming Maryland wording).
+  const home3 = await PageContent.findOne({ slug: "home" }).lean();
+  const trust = get(home3, "hero.trust") as { label?: string }[] | undefined;
+  if (home3 && Array.isArray(trust) && trust.some((t) => t.label === "Licensed Real Estate Professional")) {
+    await PageContent.updateOne({ _id: home3._id }, { $set: { "hero.trust": trust.filter((t) => t.label !== "Licensed Real Estate Professional") } });
+    total++;
+    console.log("Removed the Licensed Real Estate Professional badge.");
+  }
   const settings = await SiteSettings.findOne({ key: "site" }).lean();
-  if (settings && (settings.socialLinks as { facebook?: string } | undefined)?.facebook === DRAFT1_FACEBOOK) {
+  const fb = (settings?.socialLinks as { facebook?: string } | undefined)?.facebook;
+  if (settings && fb && [DRAFT1_FACEBOOK, ROUND2_FACEBOOK].includes(fb)) {
     await SiteSettings.updateOne({ key: "site" }, { $set: { "socialLinks.facebook": DEFAULT_SETTINGS.socialLinks.facebook } });
     total++;
     console.log("Updated Facebook link.");

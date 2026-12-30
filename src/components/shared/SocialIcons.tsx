@@ -18,16 +18,25 @@ export function InstagramIcon({ className }: { className?: string }) {
   );
 }
 
+/** "@handle" from an Instagram profile URL, falling back to "Instagram". */
+function instagramHandle(url: string) {
+  const m = url.match(/instagram\.com\/([A-Za-z0-9._]+)/);
+  return m ? `@${m[1]}` : "Instagram";
+}
+
 export function SocialLinks({
   facebook,
   instagram,
   size = "md",
   tone = "green",
+  labeled = false,
 }: {
   facebook: string;
   instagram: string;
   size?: "sm" | "md";
   tone?: "green" | "light";
+  /** Show the network name / handle next to each icon (used under "Follow Us"). */
+  labeled?: boolean;
 }) {
   const box = size === "sm" ? "h-9 w-9" : "h-11 w-11";
   const style =
@@ -35,9 +44,31 @@ export function SocialLinks({
       ? "border-line text-hunter hover:bg-hunter hover:text-white hover:border-hunter"
       : "border-white/30 text-white hover:bg-white hover:text-hunter";
   const links = [
-    { href: facebook, label: "Facebook", Icon: FacebookIcon },
-    { href: instagram, label: "Instagram", Icon: InstagramIcon },
+    { href: facebook, label: "Facebook", text: "Facebook", Icon: FacebookIcon },
+    { href: instagram, label: "Instagram", text: instagramHandle(instagram), Icon: InstagramIcon },
   ].filter((l) => l.href);
+  if (labeled) {
+    return (
+      <ul className="flex flex-col gap-2">
+        {links.map(({ href, label, text, Icon }) => (
+          <li key={label}>
+            <a
+              href={href}
+              target="_blank"
+              rel="noopener noreferrer"
+              aria-label={`${label}: ${text} (opens in a new tab)`}
+              className={cn("group inline-flex min-h-11 items-center gap-3 font-medium", tone === "green" ? "text-hunter hover:text-gold-deep" : "text-white hover:text-petal")}
+            >
+              <span className={cn("grid shrink-0 place-items-center rounded-full border transition-colors duration-200", box, style)}>
+                <Icon className="h-[18px] w-[18px]" />
+              </span>
+              {text}
+            </a>
+          </li>
+        ))}
+      </ul>
+    );
+  }
   return (
     <ul className="flex items-center gap-2">
       {links.map(({ href, label, Icon }) => (

@@ -157,7 +157,7 @@ export function Header({ businessName, logo, ctaLabel, ctaHref, facebook, instag
               </Link>
               <div className="mt-6 flex items-center justify-between">
                 <span className="text-sm text-muted">Follow us</span>
-                <SocialLinks facebook={facebook} instagram={instagram} />
+                <SocialLinks facebook={facebook} instagram={instagram} labeled />
               </div>
             </motion.div>
           </>

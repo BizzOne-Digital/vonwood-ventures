@@ -63,7 +63,7 @@ export default async function ContactPage() {
             </ul>
             <div className="mt-10">
               <p className="mb-3 text-sm font-semibold text-hunter">Follow Us</p>
-              <SocialLinks facebook={settings.socialLinks.facebook} instagram={settings.socialLinks.instagram} />
+              <SocialLinks facebook={settings.socialLinks.facebook} instagram={settings.socialLinks.instagram} labeled />
             </div>
           </Reveal>
 
